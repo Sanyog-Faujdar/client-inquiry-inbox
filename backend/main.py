@@ -2,8 +2,10 @@ from fastapi import FastAPI, HTTPException
 from sqlalchemy import text
 
 from dependencies.db import engine
+from routers.inquiries import router as inquiries_router
 
 app = FastAPI(title="Client Inquiry Inbox")
+app.include_router(inquiries_router)
 
 @app.get("/health", tags=["health"])
 def health_check() -> dict[str, str]:
